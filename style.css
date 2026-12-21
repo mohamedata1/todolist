@@ -1,0 +1,312 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 15px;
+    background-color: #292452;
+    color: #EEEEEE;
+    font-family: Arial, sans-serif;
+    color-scheme: dark;
+}
+
+/* Main planner */
+
+.planner {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #1C1C1C;
+    border: 1px solid #383838;
+    border-radius: 8px;
+}
+
+h1 {
+    font-family: "Times New Roman", serif;
+    font-size: 36px;
+    font-weight: normal;
+    text-align: center;
+    color: #EEEEEE;
+    margin: 0 0 20px;
+}
+
+/* Date and weekdays */
+
+.date-bar {
+    display: flex;
+    background-color: #242424;
+    border: 1px solid #444444;
+    margin-bottom: 15px;
+}
+
+.date {
+    flex: 1;
+    padding: 10px;
+    font-size: 13px;
+    color: #CCCCCC;
+    border-left: 1px solid #444444;
+}
+
+#current-date {
+    direction: ltr;
+    display: inline-block;
+}
+
+.weekdays {
+    display: flex;
+    flex: 1;
+    direction: ltr;
+}
+
+.day {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    padding: 8px;
+    color: #CCCCCC;
+}
+
+.day.active {
+    background-color: #6AA63C;
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+/* Main layout */
+
+.planner-content {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 12px;
+}
+
+/* TO DO section */
+
+.todo-section {
+    background-color: #242424;
+    color: #EEEEEE;
+    padding: 15px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.todo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.todo-header h2 {
+    font-size: 15px;
+    font-weight: normal;
+    margin: 0;
+}
+
+.remaining {
+    font-size: 12px;
+    color: #AAAAAA;
+}
+
+/* Task list */
+
+#task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.task-row {
+    display: flex;
+    align-items: center;
+    min-height: 34px;
+    background-color: #393939;
+    border-radius: 6px;
+    padding: 3px 6px;
+}
+
+.task-row:hover {
+    background-color: #424242;
+}
+
+/* Text fields */
+
+input[type="text"] {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 30px;
+    padding: 5px 8px;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    color: #EEEEEE;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: right;
+    direction: rtl;
+}
+
+.task-row input[type="text"]:focus {
+    background-color: #454545;
+    border-radius: 4px;
+}
+
+/* Circular checkboxes */
+
+input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    margin: 0 6px;
+    border: 1px solid #999999;
+    border-radius: 50%;
+    background-color: transparent;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s;
+}
+
+input[type="checkbox"]:checked {
+    background-color: #6AA63C;
+    border-color: #6AA63C;
+}
+
+input[type="checkbox"]:checked::after {
+    content: "";
+    width: 4px;
+    height: 8px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+input[type="checkbox"]:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+input[type="checkbox"]:focus-visible {
+    outline: 2px solid #A3D977;
+    outline-offset: 3px;
+}
+
+/* Completed tasks */
+
+.completed input[type="text"] {
+    text-decoration: line-through;
+    color: #999999;
+}
+
+/* Delete button */
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #AAAAAA;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0 6px;
+    visibility: hidden;
+}
+
+.task-row.has-task .delete-btn {
+    visibility: visible;
+}
+
+.delete-btn:hover {
+    color: #EF4444;
+}
+
+/* Sidebar */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.section {
+    background-color: #242424;
+    border: 1px solid #383838;
+    border-radius: 8px;
+    overflow: hidden;
+    flex: 1;
+}
+
+.section h2 {
+    margin: 0;
+    padding: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #CCCCCC;
+    background-color: #2D2D2D;
+    border-bottom: 1px solid #383838;
+}
+
+.note-row,
+.priority-row,
+.reminder-row {
+    display: flex;
+    align-items: center;
+    min-height: 34px;
+    border-bottom: 1px solid #383838;
+}
+
+.note-row:last-child,
+.priority-row:last-child,
+.reminder-row:last-child {
+    border-bottom: none;
+}
+
+.sidebar input[type="text"]:focus {
+    background-color: #333333;
+}
+
+/* Selection color */
+
+::selection {
+    background-color: #6AA63C;
+    color: white;
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .planner {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .planner-content {
+        grid-template-columns: 1fr;
+    }
+
+    .date-bar {
+        flex-direction: column;
+    }
+
+    .date {
+        border-left: none;
+        border-bottom: 1px solid #444444;
+    }
+
+}

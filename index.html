@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="planner">
+
+        <h1>TO DO LIST</h1>
+
+        <!-- Date and weekdays -->
+        <div class="date-bar">
+
+            <div class="date">
+                DATE: <span id="current-date"></span>
+            </div>
+
+            <div class="weekdays">
+                <span class="day">S</span>
+                <span class="day">M</span>
+                <span class="day">T</span>
+                <span class="day">W</span>
+                <span class="day">T</span>
+                <span class="day">F</span>
+                <span class="day">S</span>
+            </div>
+
+        </div>
+
+        <div class="planner-content">
+
+            <!-- To-do list -->
+            <section class="todo-section">
+
+                <div class="todo-header">
+
+                    <h2>TO DO</h2>
+
+                    <div class="remaining" dir="ltr">
+                        <span id="task-count">0</span> Remaining
+                    </div>
+
+                </div>
+
+                <div id="task-list"></div>
+
+            </section>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+
+                <section class="section">
+                    <h2>NOTES</h2>
+                    <div id="notes-list"></div>
+                </section>
+
+                <section class="section">
+                    <h2>PRIORITIES</h2>
+                    <div id="priorities-list"></div>
+                </section>
+
+                <section class="section">
+                    <h2>REMINDER</h2>
+                    <div id="reminder-list"></div>
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
