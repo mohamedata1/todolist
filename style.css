@@ -11,7 +11,6 @@ body {
     color-scheme: dark;
 }
 
-/* Main planner */
 
 .planner {
     max-width: 850px;
@@ -31,7 +30,6 @@ h1 {
     margin: 0 0 20px;
 }
 
-/* Date and weekdays */
 
 .date-bar {
     display: flex;
@@ -75,7 +73,6 @@ h1 {
     font-weight: bold;
 }
 
-/* Main layout */
 
 .planner-content {
     display: grid;
@@ -83,7 +80,6 @@ h1 {
     gap: 12px;
 }
 
-/* TO DO section */
 
 .todo-section {
     background-color: #242424;
@@ -113,7 +109,6 @@ h1 {
     color: #AAAAAA;
 }
 
-/* Task list */
 
 #task-list {
     display: flex;
@@ -134,7 +129,6 @@ h1 {
     background-color: #424242;
 }
 
-/* Text fields */
 
 input[type="text"] {
     flex: 1;
@@ -157,7 +151,6 @@ input[type="text"] {
     border-radius: 4px;
 }
 
-/* Circular checkboxes */
 
 input[type="checkbox"] {
     appearance: none;
@@ -199,14 +192,12 @@ input[type="checkbox"]:focus-visible {
     outline-offset: 3px;
 }
 
-/* Completed tasks */
 
 .completed input[type="text"] {
     text-decoration: line-through;
     color: #999999;
 }
 
-/* Delete button */
 
 .delete-btn {
     background: none;
@@ -226,7 +217,6 @@ input[type="checkbox"]:focus-visible {
     color: #EF4444;
 }
 
-/* Sidebar */
 
 .sidebar {
     display: flex;
@@ -273,14 +263,12 @@ input[type="checkbox"]:focus-visible {
     background-color: #333333;
 }
 
-/* Selection color */
 
 ::selection {
     background-color: #6AA63C;
     color: white;
 }
 
-/* Responsive design */
 
 @media (max-width: 600px) {
 

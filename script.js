@@ -3,7 +3,6 @@ const taskCount = document.getElementById("task-count");
 
 const numberOfTasks = 21;
 
-// Update date and current day
 
 function updateDate() {
 
@@ -26,7 +25,6 @@ updateDate();
 
 setInterval(updateDate, 1000);
 
-// Update remaining tasks
 
 function updateCount() {
 
@@ -49,7 +47,6 @@ function updateCount() {
 
 }
 
-// Update task row appearance
 
 function updateTaskRow(row) {
 
@@ -73,7 +70,6 @@ function updateTaskRow(row) {
 
 }
 
-// Delete task and move remaining tasks up
 
 function deleteTask(row) {
 
@@ -116,7 +112,6 @@ function deleteTask(row) {
 
 }
 
-// Create task row
 
 function createTaskRow() {
 
@@ -138,7 +133,6 @@ function createTaskRow() {
     deleteButton.classList.add("delete-btn");
     deleteButton.setAttribute("aria-label", "Delete task");
 
-    // Add or edit task
 
     input.addEventListener("input", function () {
 
@@ -148,7 +142,6 @@ function createTaskRow() {
 
     });
 
-    // Complete task
 
     checkbox.addEventListener("change", function () {
 
@@ -158,7 +151,6 @@ function createTaskRow() {
 
     });
 
-    // Delete task
 
     deleteButton.addEventListener("click", function () {
 
@@ -174,7 +166,6 @@ function createTaskRow() {
 
 }
 
-// Create task rows
 
 for (let i = 0; i < numberOfTasks; i++) {
 
@@ -182,7 +173,6 @@ for (let i = 0; i < numberOfTasks; i++) {
 
 }
 
-// Create notes and reminder rows
 
 function createTextRows(containerId, rowClass, numberOfRows) {
 
@@ -213,7 +203,6 @@ createTextRows("notes-list", "note-row", 6);
 
 createTextRows("reminder-list", "reminder-row", 6);
 
-// Create priorities
 
 const prioritiesList = document.getElementById("priorities-list");
 
