@@ -1,73 +1,98 @@
 <!DOCTYPE html>
-<html lang="en" dir="rtl">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To Do List</title>
+    <title>Task Manager</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <main class="planner">
-
-        <h1>TO DO LIST</h1>
-
-        <div class="date-bar">
-
-            <div class="date">
-                DATE: <span id="current-date"></span>
+    <header class="navbar">
+        <div class="nav-content">
+            <div class="brand">
+                <h1>Task Manager</h1>
             </div>
 
-            <div class="weekdays">
-                <span class="day">S</span>
-                <span class="day">M</span>
-                <span class="day">T</span>
-                <span class="day">W</span>
-                <span class="day">T</span>
-                <span class="day">F</span>
-                <span class="day">S</span>
-            </div>
-
+            <div id="current-date"></div>
         </div>
+    </header>
 
-        <div class="planner-content">
+    <main class="dashboard">
 
-            <section class="todo-section">
+        <section class="page-heading">
+            <h2>My Tasks</h2>
+        </section>
 
-                <div class="todo-header">
+        <section class="stats">
 
-                    <h2>TO DO</h2>
+            <div class="stat-card">
+                <span id="total-count">0</span>
+                <p>Total tasks</p>
+            </div>
 
-                    <div class="remaining" dir="ltr">
-                        <span id="task-count">0</span> Remaining
-                    </div>
+            <div class="stat-card">
+                <span id="task-count">0</span>
+                <p>Remaining</p>
+            </div>
 
-                </div>
+            <div class="stat-card">
+                <span id="completed-count">0</span>
+                <p>Completed</p>
+            </div>
 
-                <div id="task-list"></div>
+        </section>
 
+        <section class="task-section">
+
+            <h3>Today's tasks</h3>
+
+            <form id="task-form" class="task-form">
+                <input
+                    type="text"
+                    id="task-input"
+                    placeholder="Add a new task..."
+                    aria-label="New task"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" class="add-btn">
+                    Add
+                </button>
+            </form>
+
+            <div id="task-list"></div>
+
+            <p id="empty-message">
+                No tasks yet. Add your first task 
+            </p>
+
+        </section>
+
+        <div class="extra-sections">
+
+            <section class="panel">
+                <h3>Notes</h3>
+
+                <textarea
+                    id="notes"
+                    placeholder="Write your notes..."
+                    aria-label="Notes"
+                ></textarea>
             </section>
 
-            <div class="sidebar">
+            <section class="panel">
+                <h3>Priorities</h3>
 
-                <section class="section">
-                    <h2>NOTES</h2>
-                    <div id="notes-list"></div>
-                </section>
-
-                <section class="section">
-                    <h2>PRIORITIES</h2>
-                    <div id="priorities-list"></div>
-                </section>
-
-                <section class="section">
-                    <h2>REMINDER</h2>
-                    <div id="reminder-list"></div>
-                </section>
-
-            </div>
+                <div id="priorities-list"></div>
+            </section>
 
         </div>
+
+        <footer>
+            Task Manager
+        </footer>
 
     </main>
 

@@ -1,23 +1,23 @@
+const taskForm = document.getElementById("task-form");
+const taskInput = document.getElementById("task-input");
 const taskList = document.getElementById("task-list");
+
+const totalCount = document.getElementById("total-count");
 const taskCount = document.getElementById("task-count");
+const completedCount = document.getElementById("completed-count");
 
-const numberOfTasks = 21;
-
+const emptyMessage = document.getElementById("empty-message");
 
 function updateDate() {
 
     const today = new Date();
 
     document.getElementById("current-date").textContent =
-        today.toLocaleDateString("en-GB");
-
-    const days = document.querySelectorAll(".day");
-
-    days.forEach(function (day) {
-        day.classList.remove("active");
-    });
-
-    days[today.getDay()].classList.add("active");
+        today.toLocaleDateString("en-US", {
+            month: "long",
+            day: "numeric",
+            year: "numeric"
+        });
 
 }
 
@@ -25,188 +25,114 @@ updateDate();
 
 setInterval(updateDate, 1000);
 
-
 function updateCount() {
 
-    let count = 0;
+    const tasks = taskList.querySelectorAll(".task-row");
 
-    const rows = taskList.querySelectorAll(".task-row");
-
-    rows.forEach(function (row) {
-
-        const input = row.querySelector('input[type="text"]');
-        const checkbox = row.querySelector('input[type="checkbox"]');
-
-        if (input.value.trim() !== "" && !checkbox.checked) {
-            count++;
-        }
-
-    });
-
-    taskCount.textContent = count;
-
-}
-
-
-function updateTaskRow(row) {
-
-    const input = row.querySelector('input[type="text"]');
-    const checkbox = row.querySelector('input[type="checkbox"]');
-
-    const hasTask = input.value.trim() !== "";
-
-    checkbox.disabled = !hasTask;
-
-    if (!hasTask) {
-        checkbox.checked = false;
-    }
-
-    row.classList.toggle("has-task", hasTask);
-
-    row.classList.toggle(
-        "completed",
-        hasTask && checkbox.checked
+    const completed = taskList.querySelectorAll(
+        ".task-row.completed"
     );
 
-}
+    totalCount.textContent = tasks.length;
 
+    completedCount.textContent = completed.length;
 
-function deleteTask(row) {
+    taskCount.textContent = tasks.length - completed.length;
 
-    row.remove();
-
-    const rows = Array.from(
-        taskList.querySelectorAll(".task-row")
-    );
-
-    const filledRows = [];
-    const emptyRows = [];
-
-    rows.forEach(function (currentRow) {
-
-        const input = currentRow.querySelector('input[type="text"]');
-
-        if (input.value.trim() !== "") {
-
-            filledRows.push(currentRow);
-
-        } else {
-
-            emptyRows.push(currentRow);
-
-        }
-
-    });
-
-    filledRows.forEach(function (currentRow) {
-        taskList.appendChild(currentRow);
-    });
-
-    emptyRows.forEach(function (currentRow) {
-        taskList.appendChild(currentRow);
-    });
-
-    createTaskRow();
-
-    updateCount();
+    emptyMessage.style.display =
+        tasks.length === 0 ? "block" : "none";
 
 }
 
-
-function createTaskRow() {
+function createTask(taskName) {
 
     const row = document.createElement("div");
     row.classList.add("task-row");
 
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
-    checkbox.disabled = true;
     checkbox.setAttribute("aria-label", "Complete task");
 
-    const input = document.createElement("input");
-    input.type = "text";
-    input.setAttribute("aria-label", "Task");
+    const taskText = document.createElement("span");
+    taskText.classList.add("task-text");
+    taskText.textContent = taskName;
+    taskText.dir = "auto";
 
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
-    deleteButton.textContent = "×";
     deleteButton.classList.add("delete-btn");
     deleteButton.setAttribute("aria-label", "Delete task");
 
+    deleteButton.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round">
 
-    input.addEventListener("input", function () {
+            <path d="M3 6h18"/>
+            <path d="M19 6v14a1 1 0 0 1-1 1H6
+                     a1 1 0 0 1-1-1V6"/>
+            <path d="M8 6V3h8v3"/>
+            <path d="M10 11v6"/>
+            <path d="M14 11v6"/>
 
-        updateTaskRow(row);
-
-        updateCount();
-
-    });
-
+        </svg>
+    `;
 
     checkbox.addEventListener("change", function () {
 
-        updateTaskRow(row);
+        row.classList.toggle(
+            "completed",
+            checkbox.checked
+        );
 
         updateCount();
 
     });
 
-
     deleteButton.addEventListener("click", function () {
 
-        deleteTask(row);
+        row.remove();
+
+        updateCount();
 
     });
 
     row.appendChild(checkbox);
-    row.appendChild(input);
+    row.appendChild(taskText);
     row.appendChild(deleteButton);
 
     taskList.appendChild(row);
 
-}
-
-
-for (let i = 0; i < numberOfTasks; i++) {
-
-    createTaskRow();
+    updateCount();
 
 }
 
+taskForm.addEventListener("submit", function (event) {
 
-function createTextRows(containerId, rowClass, numberOfRows) {
+    event.preventDefault();
 
-    const container = document.getElementById(containerId);
+    const taskName = taskInput.value.trim();
 
-    for (let i = 0; i < numberOfRows; i++) {
-
-        const row = document.createElement("div");
-        row.classList.add(rowClass);
-
-        const input = document.createElement("input");
-        input.type = "text";
-
-        input.setAttribute(
-            "aria-label",
-            rowClass + " " + (i + 1)
-        );
-
-        row.appendChild(input);
-
-        container.appendChild(row);
-
+    if (taskName === "") {
+        taskInput.focus();
+        return;
     }
 
-}
+    createTask(taskName);
 
-createTextRows("notes-list", "note-row", 6);
+    taskInput.value = "";
 
-createTextRows("reminder-list", "reminder-row", 6);
+    taskInput.focus();
 
+});
 
 const prioritiesList = document.getElementById("priorities-list");
 
-for (let i = 0; i < 6; i++) {
+for (let i = 0; i < 3; i++) {
 
     const row = document.createElement("div");
     row.classList.add("priority-row");
@@ -218,7 +144,9 @@ for (let i = 0; i < 6; i++) {
 
     const input = document.createElement("input");
     input.type = "text";
-    input.setAttribute("aria-label", "Priority");
+    input.placeholder = "Priority " + (i + 1);
+    input.dir = "auto";
+    input.setAttribute("aria-label", "Priority " + (i + 1));
 
     input.addEventListener("input", function () {
 
@@ -236,7 +164,10 @@ for (let i = 0; i < 6; i++) {
 
     checkbox.addEventListener("change", function () {
 
-        row.classList.toggle("completed", checkbox.checked);
+        row.classList.toggle(
+            "completed",
+            checkbox.checked
+        );
 
     });
 
